@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelurahan Pengasinan - Kota Bekasi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f4f7f9; }
+        
+        /* WARNA KHAS BEKASI */
+        :root {
+            --blue-bekasi: #00468c;
+            --blue-dark: #002d5a;
+            --gold-accent: #ffb800; /* Diperbaiki agar terlihat */
+            --white: #ffffff; /* Diperbaiki agar tidak transparan total */
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER & NAVBAR */
+        .header { background: var(--white); box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 3px solid var(--blue-bekasi); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; max-width: 1240px; margin: 0 auto; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-area img { height: 50px; }
+        .logo-text h1 { font-size: 1.2rem; color: var(--blue-bekasi); font-weight: 800; text-transform: uppercase; margin: 0; }
+        .logo-text p { font-size: 0.8rem; color: #666; margin: 0; }
+
+        .nav-menu { display: flex; list-style: none; gap: 20px; }
+        .nav-link { text-decoration: none; color: var(--blue-dark); font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-link:hover { color: var(--blue-bekasi); }
+
+        /* HERO SECTION */
+        .hero { 
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('bekasi2.jpg') center/cover;
+            height: 350px; display: flex; align-items: center; justify-content: center; text-align: center; color: white; margin-top: 75px; 
+        }
+        .hero-content h2 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5); }
+        .hero-content p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* SECTION STYLING */
+        section { padding: 60px 0; }
+        .section-title { text-align: center; font-size: 2.2rem; color: var(--blue-bekasi); margin-bottom: 40px; position: relative; font-weight: 700; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--gold-accent); margin: 10px auto; }
+
+        /* PROFIL KELURAHAN (BAGIAN BARU) */
+        .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 20px; }
+        .profile-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-left: 5px solid var(--blue-bekasi); }
+        .profile-card h3 { color: var(--blue-bekasi); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .profile-card p { font-size: 0.95rem; color: #555; text-align: justify; }
+
+        /* LAYANAN GRID */
+        .search-wrapper { text-align: center; margin-bottom: 30px; }
+        .search-input { width: 100%; max-width: 500px; padding: 12px 20px; border: 2px solid #ddd; border-radius: 25px; outline: none; transition: 0.3s; }
+        .search-input:focus { border-color: var(--blue-bekasi); box-shadow: 0 0 10px rgba(0, 70, 140, 0.1); }
+
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .service-card { background: white; border-radius: 12px; padding: 25px; text-align: center; border: 1px solid #edf2f7; transition: 0.3s; cursor: pointer; }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: var(--blue-bekasi); }
+        .service-card i { font-size: 2.5rem; color: var(--blue-bekasi); margin-bottom: 15px; }
+        .service-card h4 { font-size: 1rem; color: var(--blue-dark); font-weight: 700; }
+
+        /* STRUKTUR ORGANISASI */
+        .org-container { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+        .member-card { background: white; padding: 20px; border-radius: 15px; width: 260px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 5px solid var(--blue-bekasi); }
+        .member-card img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 3px solid #f0f0f0; }
+        .member-card h5 { margin: 5px 0; color: var(--blue-dark); font-size: 1rem; }
+        .member-card p { font-size: 0.75rem; color: var(--blue-bekasi); font-weight: 600; text-transform: uppercase; }
+
+        /* FOOTER */
+        .footer { background: var(--blue-dark); color: white; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 30px; }
+        .footer h4 { color: var(--gold-accent); margin-bottom: 20px; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; opacity: 0.7; }
+
+        /* MODAL */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 2000; }
+        .modal-box { background: white; width: 90%; max-width: 500px; padding: 30px; border-radius: 15px; position: relative; }
+        .close { position: absolute; top: 15px; right: 20px; font-size: 1.8rem; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero-content h2 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo-area">
+                <img src="logo pengasinan.png" alt="Logo Bekasi">
+                <div class="logo-text">
+                    <h1>Kelurahan Pengasinan</h1>
+                    <p>Kecamatan Rawalumbu, Kota Bekasi</p>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Beranda</a></li>
+                <li><a href="#profile" class="nav-link">Profil</a></li>
+                <li><a href="#services" class="nav-link">Layanan</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Portal Resmi Pengasinan</h2>
+            <p>Mewujudkan Pelayanan Prima, Modern, dan Transparan</p>
+        </div>
+    </section>
+
+    <section id="profile" class="container">
+        <h2 class="section-title">Profil Kelurahan</h2>
+        <div class="profile-grid">
+            <div class="profile-card">
+                <h3><i class="fas fa-history"></i> Sejarah Singkat</h3>
+                <p>Kelurahan Pengasinan terletak di Kecamatan Rawalumbu, Kota Bekasi. Nama "Pengasinan" secara historis berkaitan dengan keberadaan sumur air asin di masa lalu yang menjadi ciri khas wilayah ini sebelum berkembang menjadi kawasan hunian dan pusat aktivitas masyarakat seperti saat ini.</p>
+            </div>
+            <div class="profile-card">
+                <h3><i class="fas fa-bullseye"></i> Visi & Misi</h3>
+                <p>Menjadikan Kelurahan Pengasinan sebagai institusi pelayanan publik yang akuntabel, inovatif, dan responsif dalam mendukung terwujudnya Kota Bekasi yang Cerdas, Kreatif, Maju, Sejahtera dan Ihsan.</p>
+            </div>
+            <div class="profile-card">
+                <h3><i class="fas fa-map-marked-alt"></i> Geografis</h3>
+                <p>Memiliki luas wilayah yang strategis dengan kepadatan penduduk yang dinamis. Berbatasan langsung dengan wilayah Jatimulya di sisi Timur dan menjadi jalur penghubung vital di area Rawalumbu dengan akses transportasi yang memadai.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="container">
+        <h2 class="section-title">Layanan Publik</h2>
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" onkeyup="searchService()" class="search-input" placeholder="Cari layanan (Contoh: KIA, PBB, E-KTP)...">
+        </div>
+        <div id="serviceGrid" class="service-grid">
+            </div>
+    </section>
+
+    <section id="organization" style="background: #fff;">
+        <div class="container">
+            <h2 class="section-title">Struktur Organisasi</h2>
+            <div class="org-container">
+                <div class="member-card" style="border-top-color: var(--gold-accent);">
+                    <img src="fariz.jpeg" alt="Lurah">
+                    <h5>JUHASAN ANTOSUSENO S.E.</h5>
+                    <p>Lurah Pengasinan</p>
+                </div>
+                <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+                    <div class="member-card"><img src="gips.jpeg" alt="Sekretaris"><h5>YOSEP DURAHMAN, SP.</h5><p>Sekretaris</p></div>
+                    <div class="member-card"><img src="foto seks1.png" alt="Kasi"><h5>VIVI ARIANINGRUM S.T.</h5><p>Kasi Kesos</p></div>
+                    <div class="member-card"><img src="febri.jpeg" alt="Kasi"><h5>FAERI WARISMAN H.</h5><p>Kasi PMP</p></div>
+                    <div class="member-card"><img src="ucup.png" alt="Kasi"><h5>WARDIANSYAH, SE.</h5><p>Kasi Pemtrantib</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <h3 style="color:var(--gold-accent); margin-bottom:15px;">Kelurahan Pengasinan</h3>
+                    <p>Melayani warga dengan integritas dan profesionalisme di wilayah Rawalumbu, Bekasi.</p>
+                </div>
+                <div>
+                    <h4>Kontak Kami</h4>
+                    <p><i class="fas fa-phone"></i> 021 82404278</p>
+                    <p><i class="fas fa-envelope"></i> kelpengasinan@bekasikota.go.id</p>
+                </div>
+                <div>
+                    <h4>Alamat Kantor</h4>
+                    <p>Jl. Anyelir Timur IV Bekasi, RT.004/RW.014, Pengasinan, Bekasi 17115</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Pemerintah Kota Bekasi - Kelurahan Pengasinan. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div id="serviceModal" class="modal">
+        <div class="modal-box">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" style="color:var(--blue-bekasi); margin-bottom:15px;"></h3>
+            <ul id="modalList" style="list-style: none; padding:0;"></ul>
+        </div>
+    </div>
+
+    <script>
+        const services = [
+            { name: "Penerbitan SPPT PBB Baru", icon: "fa-file-invoice-dollar" },
+            { name: "Permohonan SKDWNI", icon: "fa-walking" },
+            { name: "Permohonan SKPWNI", icon: "fa-route" },
+            { name: "SKTM Sekolah", icon: "fa-graduation-cap" },
+            { name: "SKTM Rekomendasi Berobat", icon: "fa-notes-medical" },
+            { name: "Surat Belum Memiliki Rumah", icon: "fa-home" },
+            { name: "Surat Belum Pernah Menikah", icon: "fa-user-clock" },
+            { name: "Surat Keterangan Usaha (SKU)", icon: "fa-store" },
+            { name: "Akta Perkawinan", icon: "fa-ring" },
+            { name: "Domisili Tempat Tinggal", icon: "fa-map-marker-alt" },
+            { name: "Akta Kelahiran", icon: "fa-baby" },
+            { name: "Akta Kematian", icon: "fa-tombstone" },
+            { name: "Permohonan E-KTP", icon: "fa-id-card" },
+            { name: "Kartu Identitas Anak (KIA)", icon: "fa-child" },
+            { name: "Kartu Keluarga (KK)", icon: "fa-users" },
+            { name: "Nikah N1 (Muslim & Non)", icon: "fa-heart" }
+        ];
+
+        function init() {
+            const grid = document.getElementById('serviceGrid');
+            grid.innerHTML = services.map(s => `
+                <div class="service-card" onclick="showModal('${s.name}')">
+                    <i class="fas ${s.icon}"></i>
+                    <h4>${s.name}</h4>
+                </div>
+            `).join('');
+        }
+
+        function searchService() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.service-card').forEach(card => {
+                const text = card.querySelector('h4').innerText.toLowerCase();
+                card.style.display = text.includes(q) ? "block" : "none";
+            });
+        }
+
+        function showModal(title) {
+            document.getElementById('modalTitle').innerText = title;
+            const list = ["Surat Pengantar RT/RW", "Fotocopy KK", "Fotocopy KTP", "Dokumen Pendukung Asli"];
+            document.getElementById('modalList').innerHTML = list.map(li => 
+                `<li style="padding:8px; border-bottom:1px solid #eee;">• ${li}</li>`).join('');
+            document.getElementById('serviceModal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('serviceModal').style.display = 'none'; }
+        
+        init();
+    </script>
+</body>
+</html>
